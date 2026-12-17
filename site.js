@@ -16,9 +16,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function highlight() {
-  const section = ["faculty", "courses", "about", "placements", "home"].find(
-    (id) => $("#" + id).getBoundingClientRect().top <= 115,
-  );
+  const section = [
+    "faculty",
+    "courses",
+    "batches",
+    "about",
+    "placements",
+    "home",
+  ].find((id) => $("#" + id).getBoundingClientRect().top <= 115);
   for (const a of nav.children)
     a.classList.toggle("current", a.hash === "#" + section);
 }
@@ -43,11 +48,14 @@ const grid = $(".grid"),
   more = $(".more");
 let category = "All",
   expanded = true;
+document.querySelector("[data-total]").textContent =
+  courses[1].enrolment + " learners enrolled";
 function render() {
   const query = search.value.toLowerCase().trim();
   grid.replaceChildren();
   let total = 0;
-  courses.forEach((course, i) => {
+  [1, 0, ...courses.slice(2).map((_, j) => j + 2)].forEach((i) => {
+    const course = courses[i];
     if (category !== "All" && course.category !== category) return;
     if (
       ![course.tech, course.title, course.category, course.description]
@@ -69,6 +77,12 @@ function render() {
       "</h3><p>" +
       course.description +
       '</p><span class="text">Course details <b>↗</b></span>';
+    if (course.enrolment) {
+      const tag = document.createElement("strong");
+      tag.className = "popular";
+      tag.textContent = "Trending · " + course.enrolment + " learners";
+      a.querySelector("h3").before(tag);
+    }
     grid.append(a);
   });
   $("#count").textContent = total
@@ -258,12 +272,21 @@ function update() {
   guide.style.opacity = fade;
   guide.inert = fade < 0.8;
   guide.querySelector("a").style.pointerEvents = fade > 0.8 ? "auto" : "none";
-  guide.firstElementChild.textContent =
-    p < 0.48
-      ? "01  /  Computer lab"
-      : p < 0.8
-        ? "02  /  First program"
-        : "03  /  Project lab";
+  const t = portion((p - 0.22) / 0.76);
+  const chapter = t < 0.26 ? 0 : t < 0.49 ? 1 : t < 0.85 ? 2 : 3;
+  guide.firstElementChild.textContent = [
+    "01   First day at SCALive",
+    "02   A mentor explains Java",
+    "03   Your first Java program",
+    "04   A job offer arrives",
+  ][chapter];
+  if (!draw)
+    fallback.firstElementChild.textContent = [
+      "Welcome to SCALive",
+      "Java lesson · Write → Compile → Run",
+      'System.out.println("Hello, Bhopal!");',
+      "Congratulations! Junior Java Developer",
+    ][chapter];
 }
 function schedule() {
   if (!queued) {
@@ -274,8 +297,8 @@ function schedule() {
 function mode() {
   document.body.classList.toggle("tour", !reduce.matches);
   $(".enter").textContent = reduce.matches
-    ? "Enable 3D lab ↓"
-    : "Enter the 3D lab  ↓";
+    ? "Enable student journey ↓"
+    : "Follow a student  ↓";
   update();
 }
 mode();
@@ -290,7 +313,7 @@ $(".enter").onclick = () => {
       scrollY +
       journey.getBoundingClientRect().top -
       $("header").offsetHeight +
-      0.45 * (journey.offsetHeight - hero.offsetHeight),
+      0.34 * (journey.offsetHeight - hero.offsetHeight),
     behavior: reduce.matches ? "instant" : "smooth",
   });
 };

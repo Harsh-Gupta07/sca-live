@@ -33,3 +33,6 @@ The classroom background is a generated illustration, not a photograph of the pr
 The bundled script is included for direct local preview. To rebuild after editing lab.js, install three@0.187.0 and esbuild@0.28.2 and run npx esbuild lab.js --bundle --minify --outfile=vendor/lab.min.js. Three.js is MIT licensed.
 
 Academy history and locations were checked against https://scalive.in/about-us and https://scalive.in/contact. The 3D environment is illustrative.
+## Student journey and featured batches
+
+The scroll sequence illustrates a fictional student learning Java and receiving an offer. It does not promise placement. JavaVerse AI's trending status and 700+ enrolment figure were supplied by the institute representative. Update the enrolment field in courses.js when the number changes. The count is not connected to a live registration service.

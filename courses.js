@@ -11,6 +11,7 @@ window.courses = [
   },
   {
     title: "JavaVerse AI",
+    enrolment: "700+",
     category: "Full stack",
     description:
       "Explore Java, Spring Boot, full stack development and AI tools.",
