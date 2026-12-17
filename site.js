@@ -16,7 +16,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function highlight() {
-  const section = ["about", "courses", "placements", "home"].find(
+  const section = ["stories", "faculty", "courses", "placements", "home"].find(
     (id) => $("#" + id).getBoundingClientRect().top <= 115,
   );
   for (const a of nav.children)
@@ -176,50 +176,108 @@ dialog.onclick = (e) => {
   )
     dialog.close();
 };
+const track = $(".rail"),
+  copy = $(".companyList").cloneNode(true);
+copy.setAttribute("aria-hidden", "true");
+copy.querySelectorAll("img").forEach((img) => (img.tabIndex = -1));
+track.append(copy);
+new IntersectionObserver(([entry]) =>
+  $(".belt").classList.toggle("running", entry.isIntersecting),
+).observe($(".employers"));
+const stories = [...document.querySelectorAll(".stories article")];
+let slide = 0;
+document.querySelectorAll(".switch button").forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      slide = (slide + (i ? 1 : -1) + stories.length) % stories.length;
+      stories.forEach((story, index) => (story.hidden = index !== slide));
+    }),
+);
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".copy>*", { y: 12, duration: 0.38, stagger: 0.035 });
-    gsap.from(".badge", {
-      scale: 0.85,
-      stagger: 0.055,
-      duration: 0.7,
-      ease: "back.out(1.6)",
-    });
-    gsap.to(".bot", {
-      yPercent: -3,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      duration: 2.6,
-    });
-    gsap.to(".float", {
-      yPercent: 14,
-      rotate: 7,
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-    gsap.to(".orbit", {
-      rotation: 85,
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-    for (const el of document.querySelectorAll(
-      ".heading,.facts,.questions,.cta",
-    ))
-      gsap.from(el, {
-        y: 32,
-        opacity: 0,
-        duration: 0.65,
-        scrollTrigger: { trigger: el, start: "top 94%", once: true },
+  const mm = gsap.matchMedia();
+  mm.add(
+    "(prefers-reduced-motion:no-preference) and (min-height:620px), (prefers-reduced-motion:no-preference) and (min-width:741px) and (min-height:660px)",
+    () => {
+      document.body.classList.add("anim");
+      const scenes = [...document.querySelectorAll(".stage,.lesson")];
+      const timeline = gsap.timeline({
+        defaults: { ease: "power1.inOut" },
+        scrollTrigger: {
+          trigger: ".journey",
+          start: () => "top " + $("header").offsetHeight,
+          end: "bottom bottom",
+          scrub: 0.28,
+          onUpdate: ({ progress }) => {
+            $(".progress").style.setProperty("--p", 5 + 95 * progress + "%");
+            scenes.forEach((el, i) => {
+              el.inert =
+                i !== (progress < 0.265 ? 0 : progress < 0.695 ? 1 : 2);
+            });
+          },
+        },
       });
+      timeline
+        .to(
+          ".room",
+          {
+            scale: 1.62,
+            xPercent: -18,
+            transformOrigin: "68% 55%",
+            duration: 10,
+            ease: "none",
+          },
+          0,
+        )
+        .to(".stage", { autoAlpha: 0, z: 300, yPercent: -14, duration: 2 }, 1)
+        .fromTo(
+          scenes[1],
+          { autoAlpha: 0, z: -420 },
+          { autoAlpha: 1, z: 0, duration: 2 },
+          2.4,
+        )
+        .to(".editor", { rotateY: 8, rotateX: -3, duration: 3 }, 3)
+        .to(
+          scenes[1],
+          { autoAlpha: 0, z: 270, yPercent: -16, duration: 1.7 },
+          5.4,
+        )
+        .fromTo(
+          scenes[2],
+          { autoAlpha: 0, z: -380 },
+          { autoAlpha: 1, z: 0, duration: 1.6 },
+          6.7,
+        )
+        .fromTo(
+          ".layers",
+          { rotateZ: 25, rotateX: 75 },
+          { rotateZ: -20, rotateX: 54, duration: 3 },
+          7,
+        );
+      gsap.to(".bot", {
+        yPercent: -3,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        duration: 2.5,
+      });
+      return () => {
+        document.body.classList.remove("anim");
+        scenes.forEach((el) => (el.inert = false));
+      };
+    },
+  );
+  mm.add("(prefers-reduced-motion:no-preference)", () => {
+    for (const el of document.querySelectorAll(
+      ".team article,.heading,.facts,.questions,.cta",
+    )) {
+      gsap.from(el, {
+        y: 40,
+        rotationX: 8,
+        opacity: 0.3,
+        duration: 0.65,
+        scrollTrigger: { trigger: el, start: "top 95%", once: true },
+      });
+    }
   });
 }

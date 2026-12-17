@@ -849,3 +849,470 @@ dialog h2 {
     transition: none !important;
   }
 }
+
+:root {
+  --ink: #19253e;
+  --blue: #245837;
+  --accent: #b6ed6a;
+  --line: #dcded7;
+}
+body {
+  background: #fbfaf5;
+}
+header {
+  background: #fff;
+}
+.bar nav {
+  gap: clamp(16px, 2vw, 34px);
+}
+.btn {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+  border-radius: 50px;
+}
+.btn.light {
+  background: white;
+  color: var(--ink);
+}
+.btn:hover {
+  box-shadow: 0 7px 22px #0002;
+}
+.hero {
+  background: #101516;
+  color: white;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  perspective: 1200px;
+}
+.hero:before {
+  display: none;
+}
+.room {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url(assets/classroom.webp) center/cover;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #090f17fa, #0b101bdb 34%, #11162140 80%),
+    linear-gradient(transparent 65%, #0b101be0);
+  z-index: -1;
+}
+.hero em,
+.hero small,
+.stories small {
+  color: var(--accent);
+}
+.hero p,
+.hero .proof,
+.hero .proof strong {
+  color: #f0f1ed;
+}
+.hero .btn:not(.light) {
+  background: var(--accent);
+  color: #121e19;
+}
+.hero .light,
+.notice {
+  background: #151a22a1;
+  color: white;
+  border: 1px solid #ffffff52;
+}
+.notice i {
+  background: var(--accent);
+}
+.hero .light svg {
+  color: var(--accent);
+}
+.halo,
+.orbit,
+.shadow,
+.star,
+.curl {
+  display: none;
+}
+.art .badge {
+  width: 12%;
+  border-radius: 26%;
+  background: #fcfaf4;
+  box-shadow:
+    0 5px 0 #adacaa,
+    0 12px 32px #0006;
+}
+.bot {
+  filter: drop-shadow(0 22px 24px #03060988);
+}
+.stage {
+  padding-block: 36px 64px;
+}
+.anim .journey {
+  height: 285svh;
+}
+.anim .hero {
+  position: sticky;
+  top: 86px;
+  height: calc(100svh - 86px);
+}
+.lesson,
+.progress {
+  display: none;
+}
+.anim .lesson {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(87%, 1300px);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  visibility: hidden;
+  perspective: 1100px;
+}
+.lesson h2 {
+  font-size: clamp(42px, 5.7vw, 90px);
+}
+.lesson p {
+  margin: 22px 0;
+  font-size: 18px;
+}
+.lesson a {
+  width: fit-content;
+}
+.editor {
+  font: clamp(14px, 1.42vw, 24px)/1.6 monospace;
+  color: #edf6fb;
+  border: 1px solid #ffffff7a;
+  background: #101619f7;
+  border-radius: 20px;
+  padding: 7%;
+  box-shadow: 0 20px 70px #0008;
+  transform: rotateY(-14deg) rotateX(5deg);
+}
+.editor b {
+  font-size: 0.8em;
+  color: #cdd3da;
+}
+.editor i {
+  color: #9eaca9;
+}
+.editor span {
+  color: #ffac63;
+}
+.editor code {
+  color: var(--accent);
+}
+.layers {
+  position: relative;
+  height: clamp(290px, 32vw, 500px);
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-28deg);
+}
+.layers b {
+  position: absolute;
+  inset: 20% 11%;
+  background: #ebf2f5ef;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: clamp(22px, 3vw, 49px);
+  box-shadow:
+    0 12px #acb3bc,
+    0 35px 65px #0006;
+  border-radius: 24px;
+  border: 2px solid white;
+}
+.layers b:first-child {
+  transform: translateZ(9vw);
+  background: #b6ed6aeb;
+  box-shadow: 0 12px #83a752;
+}
+.layers b:last-child {
+  transform: translateZ(-9vw);
+  background: #ffbe63;
+  box-shadow: 0 12px #c87931;
+}
+.anim .progress {
+  position: absolute;
+  bottom: 4%;
+  left: 6.5%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: white;
+  font-size: 12px;
+}
+.progress i {
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) var(--p, 5%), #fff4 0);
+}
+.employers {
+  background: white;
+  overflow: hidden;
+  padding: 40px 0;
+}
+.belt {
+  margin-top: 30px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+.rail,
+.companyList {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+.companyList img {
+  width: clamp(150px, 15vw, 240px);
+  height: 60px;
+  object-fit: contain;
+  padding: 6px 32px;
+  filter: grayscale(1) contrast(1.3);
+  transition:
+    filter 0.25s,
+    transform 0.25s;
+}
+.companyList img:hover,
+.companyList img:focus {
+  filter: none;
+  transform: scale(1.09);
+}
+.rail {
+  animation: drift 34s linear infinite;
+  animation-play-state: paused;
+}
+.running .rail:not(:hover):not(:focus-within) {
+  animation-play-state: running;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  margin-top: 40px;
+}
+.people {
+  border-top: 1px solid var(--line);
+}
+.team figure {
+  margin: 0 0 18px;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: #e1e7d9;
+  border-radius: 22px;
+}
+.team img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: scale 0.55s;
+}
+.team article:last-child img {
+  object-position: 50% 57%;
+}
+.team figure:hover img {
+  scale: 1.06;
+}
+.team h3 {
+  font-size: clamp(22px, 2.1vw, 36px);
+  margin-bottom: 6px;
+}
+#stories {
+  background: #152039;
+  color: white;
+}
+.stories {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.stories p {
+  color: #e7edf6;
+  margin: 16px 0;
+}
+.stories a {
+  text-decoration: underline;
+}
+.stories article {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-size: clamp(18px, 1.65vw, 26px);
+}
+.stories article img {
+  width: 24%;
+  border-radius: 14px;
+}
+.stories strong {
+  font-size: 16px;
+  color: var(--accent);
+}
+.switch {
+  display: flex;
+  gap: 12px;
+}
+.switch button {
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  width: 46px;
+  height: 46px;
+  font-size: 23px;
+}
+.switch button:hover {
+  background: var(--accent);
+  color: #121821;
+}
+.about {
+  background: #eef1e7;
+}
+.cta {
+  background: #1c4938;
+}
+@media (max-width: 1000px) {
+  .bar nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .bar nav {
+    gap: 21px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .anim .hero {
+    top: 70px;
+    height: calc(100svh - 70px);
+  }
+  .hero:after {
+    background: linear-gradient(
+      #0c121dfc,
+      #0e1623cc 42%,
+      #0d132144 72%,
+      #0c131ed9
+    );
+  }
+  .stage {
+    padding: 22px 0 50px;
+  }
+  .art {
+    width: min(70vw, 34svh);
+  }
+  .anim .lesson {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 30px;
+    text-align: center;
+  }
+  .lesson p {
+    font-size: 15px;
+  }
+  .lesson a {
+    margin: auto;
+  }
+  .editor {
+    text-align: left;
+    font-size: clamp(12px, 3.6vw, 18px);
+  }
+  .layers {
+    height: 235px;
+  }
+  .layers b:first-child {
+    transform: translateZ(75px);
+  }
+  .layers b:last-child {
+    transform: translateZ(-75px);
+  }
+  .team,
+  .stories {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .stories article {
+    gap: 16px;
+  }
+  .stories article img {
+    width: 27%;
+  }
+  .anim .progress {
+    bottom: 2%;
+  }
+  .team figure {
+    max-height: 410px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belt {
+    overflow: auto;
+  }
+  .rail {
+    animation: none;
+  }
+  .companyList[aria-hidden] {
+    display: none;
+  }
+}
+.layers b {
+  inset: 34% 16%;
+  font-size: clamp(20px, 2.5vw, 42px);
+}
+@media (max-height: 800px) and (max-width: 740px) {
+  .anim .art {
+    width: min(60vw, 29svh);
+    margin-top: 8px;
+  }
+  .anim .stage {
+    padding: 12px 0 32px;
+  }
+  .anim .copy h1 {
+    font-size: min(10vw, 6svh);
+    margin: 12px 0 16px;
+  }
+  .anim .copy p {
+    font-size: 14px;
+  }
+  .anim .actions {
+    margin: 12px auto;
+  }
+  .anim .lesson h2 {
+    font-size: 36px;
+  }
+  .anim .lesson p {
+    margin: 10px auto;
+  }
+  .anim .layers {
+    height: 185px;
+  }
+}
+@media (min-width: 741px) and (max-height: 800px) {
+  .anim .art {
+    width: min(100%, 63svh);
+    justify-self: center;
+  }
+  .anim h1 {
+    font-size: min(5.8vw, 10svh);
+  }
+  .anim .stage {
+    padding: 12px 0 42px;
+  }
+}
