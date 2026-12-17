@@ -1316,3 +1316,258 @@ header {
     padding: 12px 0 42px;
   }
 }
+
+.hero {
+  min-height: calc(100svh - 86px);
+  background: #111921;
+}
+.tour .journey {
+  height: 340svh;
+}
+.tour .hero {
+  position: sticky;
+  top: 86px;
+  height: calc(100svh - 86px);
+}
+.stage {
+  display: block;
+  position: relative;
+  padding: 40px 0 100px;
+}
+.copy {
+  width: 59%;
+}
+.hero:after {
+  background:
+    linear-gradient(90deg, #070e17fa, #080f1dc7 36%, #090e1612 75%),
+    linear-gradient(transparent 68%, #0a101ab8);
+}
+.enter {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.enter span {
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  padding: 5px 13px;
+  color: var(--accent);
+}
+.lab,
+.backup,
+.guide {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lab {
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.guide {
+  inset: auto 5% 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.guide a,
+.guide span {
+  padding: 10px 17px;
+  background: #081418ed;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.guide span {
+  color: var(--accent);
+}
+.backup {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.backup div {
+  background: #0a1522;
+  color: white;
+  padding: 5vw;
+  border: 10px solid #3f4146;
+  border-radius: 12px;
+  font: 3vw monospace;
+  box-shadow: 0 28px 60px #0009;
+}
+.backup strong {
+  color: var(--accent);
+}
+.assistant {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #18263b;
+  color: white;
+  padding: 4% 7%;
+  margin-top: 80px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.assistant img {
+  width: 30%;
+  filter: drop-shadow(0 20px 17px #0006);
+}
+.assistant small,
+.path small,
+.path .text {
+  color: var(--accent);
+}
+.assistant p,
+.paths p,
+.centres p {
+  margin: 16px 0 24px;
+  max-width: 490px;
+}
+.assistant p,
+.path p {
+  color: #d3dde8;
+}
+.assistant .btn {
+  background: var(--accent);
+  color: var(--ink);
+}
+.path {
+  background: #162235;
+  color: white;
+}
+.paths,
+.centres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin-top: 48px;
+}
+.paths article,
+.centres article {
+  border-top: 1px solid #8894a277;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.paths h3,
+.centres h3 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  margin-top: 14px;
+}
+.paths .text {
+  margin-top: auto;
+}
+.centres {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 40px;
+}
+.centres a {
+  margin-top: 12px;
+}
+#visit {
+  background: #eef1e7;
+}
+@media (max-width: 740px) {
+  .hero,
+  .tour .hero {
+    min-height: calc(100svh - 70px);
+    height: calc(100svh - 70px);
+    top: 70px;
+  }
+  .copy {
+    width: 100%;
+  }
+  .stage {
+    padding: 0 0 52px;
+    align-self: end;
+    margin-bottom: 24px;
+  }
+  .hero:after {
+    background: linear-gradient(#0c121d08, #0d142199 30%, #080e17f7 65%);
+  }
+  .room {
+    background-position: 73% center;
+  }
+  .enter {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .guide span,
+  .guide a {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  .assistant {
+    padding: 30px;
+    flex-direction: column-reverse;
+    margin-top: 38px;
+  }
+  .assistant img {
+    width: 48%;
+  }
+  .paths,
+  .centres {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+}
+@media (max-height: 740px) {
+  .stage {
+    padding-block: 10px 50px;
+  }
+  .copy h1 {
+    font-size: min(5.4vw, 10vh);
+    margin: 14px 0 18px;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .copy .actions {
+    margin: 16px 0;
+  }
+  .enter {
+    bottom: 0;
+  }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .copy h1 {
+    font-size: min(10vw, 7vh);
+  }
+}
+@media (max-height: 550px) {
+  .copy .proof,
+  .copy .notice,
+  .copy p {
+    display: none;
+  }
+  .copy {
+    width: 100%;
+  }
+  .copy h1 {
+    font-size: 10vh;
+  }
+  .stage {
+    margin-block: auto;
+  }
+  .actions .btn {
+    min-height: 38px;
+  }
+  .guide {
+    bottom: 2%;
+  }
+}

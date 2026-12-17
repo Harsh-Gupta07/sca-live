@@ -22,6 +22,7 @@
     <script defer src="vendor/gsap.min.js"></script>
     <script defer src="vendor/ScrollTrigger.min.js"></script>
     <script defer src="courses.js"></script>
+    <script defer src="vendor/lab.min.js"></script>
     <script defer src="site.js"></script>
   </head>
   <body id="home">
@@ -45,9 +46,9 @@
           <a href="#home">Home</a><a href="#courses">Courses</a
           ><a href="https://scalive.in/upcoming-batches">Batches</a
           ><a href="#placements">Placements</a><a href="#faculty">Faculty</a
-          ><a href="#stories">Stories</a>
+          ><a href="#about">About</a>
         </nav>
-        <a class="btn top" href="https://scalive.in/contact"
+        <a class="btn top" href="#visit"
           >Contact us
           <svg
             aria-hidden="true"
@@ -138,62 +139,20 @@
                 <span>Join <strong>2.7 lakh+</strong> learners</span>
               </div>
             </div>
-            <div class="art" aria-hidden="true">
-              <div class="halo"></div>
-              <div class="orbit"></div>
-              <div class="shadow"></div>
-              <div class="float">
-                <img class="bot" src="robot.webp" alt="" fetchpriority="high" />
-              </div>
-              <span class="badge python"
-                ><img src="vendor/python.svg" alt="" /></span
-              ><span class="badge react"
-                ><img src="vendor/react.svg" alt="" /></span
-              ><span class="badge javascript"
-                ><img src="vendor/javascript.svg" alt="" /></span
-              ><span class="badge java"
-                ><img src="vendor/java.svg" alt=""
-              /></span>
-              <i class="star">✦</i><i class="star second">✦</i
-              ><i class="curl">{ }</i>
-            </div>
+            <button class="enter" type="button">
+              Enter the 3D lab <span>↓</span>
+            </button>
           </div>
-          <div class="lesson" aria-hidden="true">
+          <canvas class="lab" aria-hidden="true"></canvas>
+          <div class="backup" aria-hidden="true">
             <div>
-              <small>01 / The classroom</small>
-              <h2>Think like a <em>programmer.</em></h2>
-              <p>
-                Follow a problem from a whiteboard sketch to a working solution
-                with your instructor.
-              </p>
-            </div>
-            <div class="editor">
-              <b>● ● ●　　classroom.py</b>
-              <pre><i># Your first program</i>
-
-<span>def</span> hello(name):
-    <span>return</span> "Hello, " + name
-
-print(hello("Bhopal"))</pre>
-              <code>› Hello, Bhopal</code>
+              SCALive · Python<br /><br />print("Hello, Bhopal")<br /><br /><strong
+                >› Hello, Bhopal</strong
+              >
             </div>
           </div>
-          <div class="lesson project">
-            <div>
-              <small>02 / Project lab</small>
-              <h2>Build your first <em>app.</em></h2>
-              <p>
-                Connect an interface to a server and a database. Explore full
-                stack development with Java, Python or MERN.
-              </p>
-              <a class="btn" href="#courses">Browse courses ↓</a>
-            </div>
-            <div class="layers" aria-hidden="true">
-              <b>Interface</b><b>API</b><b>Database</b>
-            </div>
-          </div>
-          <div class="progress" aria-hidden="true">
-            <span>Scroll to explore ↓</span><i></i>
+          <div class="guide">
+            <span></span><a href="#courses">Skip to courses ↓</a>
           </div>
         </section>
       </div>
@@ -239,6 +198,63 @@ print(hello("Bhopal"))</pre>
           </div>
         </div>
       </section>
+      <section class="about" id="about">
+        <div class="wrap section aboutGrid">
+          <div>
+            <small>Sharma Computer Academy</small>
+            <h2>Teaching Bhopal to code <em>since 1998.</em></h2>
+            <p>
+              Sharma Computer Academy began in Bhopal in 1998. A team of
+              software professionals founded the institute to help students
+              learn programming and prepare for work in IT.
+            </p>
+            <p>
+              Today, students can attend classes in Bhopal or study online
+              through SCALive. Start with programming basics, practise data
+              structures or learn how applications work from the browser to the
+              database.
+            </p>
+            <a class="btn" href="https://scalive.in/about-us"
+              >About the academy
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.9"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="facts">
+            <div><strong>25+</strong>Years of teaching</div>
+            <div><strong>3,500</strong>Batches delivered</div>
+            <div class="partner">
+              <img
+                loading="lazy"
+                src="assets/mponline.webp"
+                alt="MPOnline"
+              /><span>SCALive partners with MPOnline</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap assistant">
+        <div>
+          <small>Course guidance</small>
+          <h2>Where should I start?</h2>
+          <p>
+            Answer two questions about your experience and goals to find a
+            course that fits.
+          </p>
+          <button class="finder btn">Find my course ↗</button>
+        </div>
+        <img src="robot.webp" alt="" loading="lazy" />
+      </section>
       <section id="courses" class="section wrap">
         <div class="heading">
           <div>
@@ -274,6 +290,43 @@ print(hello("Bhopal"))</pre>
             >Go to the SCALive course catalogue</a
           ></noscript
         >
+      </section>
+      <section class="path">
+        <div class="wrap section">
+          <small>Learning paths</small>
+          <h2>From a first program to a working project.</h2>
+          <div class="paths">
+            <article>
+              <small>01</small>
+              <h3>Programming basics</h3>
+              <p>
+                Write and test your first programs. Practise loops, functions
+                and data types with Python, C or Java.
+              </p>
+              <button class="text" data-path="Foundations">
+                See courses ↗
+              </button>
+            </article>
+            <article>
+              <small>02</small>
+              <h3>Problem solving</h3>
+              <p>
+                Trace a search by hand, compare sorting algorithms and practise
+                explaining your solution in Java or C++.
+              </p>
+              <button class="text" data-path="DSA">See courses ↗</button>
+            </article>
+            <article>
+              <small>03</small>
+              <h3>Full stack development</h3>
+              <p>
+                Connect a user interface to an API and a database. Choose a
+                JavaScript, Java or Python stack.
+              </p>
+              <button class="text" data-path="Full stack">See courses ↗</button>
+            </article>
+          </div>
+        </div>
       </section>
       <section id="faculty" class="wrap section people">
         <small>Faculty & student support</small>
@@ -353,43 +406,72 @@ print(hello("Bhopal"))</pre>
           </div>
         </div>
       </section>
-      <section class="about" id="about">
-        <div class="wrap section aboutGrid">
-          <div>
-            <small>Sharma Computer Academy</small>
-            <h2>Teaching Bhopal to code <em>since 1998.</em></h2>
+      <section class="wrap section admissions" id="admissions">
+        <small>Admissions</small>
+        <h2>Plan your first week.</h2>
+        <div class="paths">
+          <article>
+            <h3>Preview a lesson</h3>
             <p>
-              Start with your first program or work through a full application.
-              Meet your instructor in class, practise between sessions and bring
-              your questions to the next lesson.
+              Watch a free programming class on the academy’s YouTube channel to
+              get a feel for the teaching style.
             </p>
-            <a class="btn" href="https://scalive.in/about-us"
-              >About the academy
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.9"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+            <a
+              class="text"
+              href="https://www.youtube.com/@SharmaComputerAcademyBhopal"
+              >Watch lessons ↗</a
+            >
+          </article>
+          <article>
+            <h3>Choose a batch</h3>
+            <p>
+              Compare start dates and class timings. Check whether your chosen
+              course runs online or in a Bhopal classroom.
+            </p>
+            <a class="text" href="https://scalive.in/upcoming-batches"
+              >View the schedule ↗</a
+            >
+          </article>
+          <article>
+            <h3>Confirm your seat</h3>
+            <p>
+              Ask about fees, prerequisites and availability before you
+              register. Have your course name and preferred time ready.
+            </p>
+            <a class="text" href="#visit">Talk to admissions ↓</a>
+          </article>
+        </div>
+      </section>
+      <section id="visit">
+        <div class="wrap section">
+          <small>Visit us in Bhopal</small>
+          <h2>Find your nearest centre.</h2>
+          <div class="centres">
+            <article>
+              <h3>Mansarovar</h3>
+              <p>
+                PB-5, Block C, Top Floor, Mansarovar Complex, Shivaji Nagar,
+                Bhopal
+              </p>
+              <a href="tel:+917554271659">0755 4271659</a
+              ><a
+                class="text"
+                href="https://www.google.com/maps/search/?api=1&query=Sharma%20Computer%20Academy%20PB-5%2C%20Block%20C%2C%20Top%20Floor%2C%20Mansarovar%20Complex%2C%20Shivaji%20Nagar%20Bhopal"
+                >Get directions ↗</a
               >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-            ></a>
+            </article>
+            <article>
+              <h3>Indrapuri</h3>
+              <p>H-33, Sector A, opposite Ajanta Complex, Indrapuri, Bhopal</p>
+              <a href="tel:+917554274659">0755 4274659</a
+              ><a
+                class="text"
+                href="https://www.google.com/maps/search/?api=1&query=Sharma%20Computer%20Academy%20H-33%2C%20Sector%20A%2C%20opposite%20Ajanta%20Complex%2C%20Indrapuri%20Bhopal"
+                >Get directions ↗</a
+              >
+            </article>
           </div>
-          <div class="facts">
-            <div><strong>25+</strong>Years of teaching</div>
-            <div><strong>3,500</strong>Batches delivered</div>
-            <div class="partner">
-              <img
-                loading="lazy"
-                src="assets/mponline.webp"
-                alt="MPOnline"
-              /><span>SCALive partners with MPOnline</span>
-            </div>
-          </div>
+          <a class="text" href="mailto:info@scalive.in">info@scalive.in ↗</a>
         </div>
       </section>
       <section class="wrap section questions">

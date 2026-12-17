@@ -16,7 +16,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function highlight() {
-  const section = ["stories", "faculty", "courses", "placements", "home"].find(
+  const section = ["faculty", "courses", "about", "placements", "home"].find(
     (id) => $("#" + id).getBoundingClientRect().top <= 115,
   );
   for (const a of nav.children)
@@ -42,7 +42,7 @@ const grid = $(".grid"),
   search = $("input"),
   more = $(".more");
 let category = "All",
-  expanded = false;
+  expanded = true;
 function render() {
   const query = search.value.toLowerCase().trim();
   grid.replaceChildren();
@@ -193,91 +193,123 @@ document.querySelectorAll(".switch button").forEach(
       stories.forEach((story, index) => (story.hidden = index !== slide));
     }),
 );
+document.querySelectorAll("[data-path]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      search.value = "";
+      const filter = [...$(".filters").children].find(
+        (item) => item.textContent === button.dataset.path,
+      );
+      filter.click();
+      $("#courses").scrollIntoView();
+    }),
+);
+const hero = $(".hero"),
+  journey = $(".journey"),
+  stage = $(".stage"),
+  room = $(".room"),
+  lab = $(".lab"),
+  guide = $(".guide"),
+  fallback = $(".backup");
+const reduce = matchMedia("(prefers-reduced-motion:reduce)");
+let draw,
+  started = false,
+  queued = false;
+function init() {
+  if (started) return;
+  started = true;
+  try {
+    draw = window.buildLab(lab);
+  } catch {
+    draw = null;
+  }
+}
+const portion = (x) => Math.min(1, Math.max(0, x));
+function update() {
+  queued = false;
+  const range = journey.offsetHeight - hero.offsetHeight;
+  const p =
+    range > 0
+      ? portion(
+          ($("header").offsetHeight - journey.getBoundingClientRect().top) /
+            range,
+        )
+      : 0;
+  if (p > 0) init();
+  const fade = portion((p - 0.025) / 0.15),
+    blend = portion((p - 0.16) / 0.16);
+  stage.style.opacity = 1 - fade;
+  stage.style.transform = "translateY(" + -45 * fade + "px)";
+  stage.inert = fade > 0.85;
+  room.style.transform = "scale(" + (1 + Math.min(0.65, p * 2)) + ")";
+  room.style.transformOrigin = "80% 58%";
+  lab.style.opacity = draw ? blend : 0;
+  if (draw && blend > 0 && hero.getBoundingClientRect().bottom > 0)
+    draw(portion((p - 0.22) / 0.76));
+  if (!draw) {
+    fallback.style.opacity = blend;
+    fallback.firstElementChild.style.transform =
+      "translateZ(" +
+      (-700 + 900 * p) +
+      "px) rotateY(" +
+      (-58 + 65 * p) +
+      "deg)";
+  }
+  guide.style.opacity = fade;
+  guide.inert = fade < 0.8;
+  guide.querySelector("a").style.pointerEvents = fade > 0.8 ? "auto" : "none";
+  guide.firstElementChild.textContent =
+    p < 0.48
+      ? "01  /  Computer lab"
+      : p < 0.8
+        ? "02  /  First program"
+        : "03  /  Project lab";
+}
+function schedule() {
+  if (!queued) {
+    queued = true;
+    requestAnimationFrame(update);
+  }
+}
+function mode() {
+  document.body.classList.toggle("tour", !reduce.matches);
+  $(".enter").textContent = reduce.matches
+    ? "Enable 3D lab ↓"
+    : "Enter the 3D lab  ↓";
+  update();
+}
+mode();
+reduce.addEventListener("change", mode);
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", schedule);
+$(".enter").onclick = () => {
+  document.body.classList.add("tour");
+  init();
+  window.scrollTo({
+    top:
+      scrollY +
+      journey.getBoundingClientRect().top -
+      $("header").offsetHeight +
+      0.45 * (journey.offsetHeight - hero.offsetHeight),
+    behavior: reduce.matches ? "instant" : "smooth",
+  });
+};
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add(
-    "(prefers-reduced-motion:no-preference) and (min-height:620px), (prefers-reduced-motion:no-preference) and (min-width:741px) and (min-height:660px)",
-    () => {
-      document.body.classList.add("anim");
-      const scenes = [...document.querySelectorAll(".stage,.lesson")];
-      const timeline = gsap.timeline({
-        defaults: { ease: "power1.inOut" },
+  gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
+    gsap.fromTo(
+      ".assistant img",
+      { rotation: -9, y: 32 },
+      {
+        rotation: 6,
+        y: -20,
         scrollTrigger: {
-          trigger: ".journey",
-          start: () => "top " + $("header").offsetHeight,
-          end: "bottom bottom",
-          scrub: 0.28,
-          onUpdate: ({ progress }) => {
-            $(".progress").style.setProperty("--p", 5 + 95 * progress + "%");
-            scenes.forEach((el, i) => {
-              el.inert =
-                i !== (progress < 0.265 ? 0 : progress < 0.695 ? 1 : 2);
-            });
-          },
+          trigger: ".assistant",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
         },
-      });
-      timeline
-        .to(
-          ".room",
-          {
-            scale: 1.62,
-            xPercent: -18,
-            transformOrigin: "68% 55%",
-            duration: 10,
-            ease: "none",
-          },
-          0,
-        )
-        .to(".stage", { autoAlpha: 0, z: 300, yPercent: -14, duration: 2 }, 1)
-        .fromTo(
-          scenes[1],
-          { autoAlpha: 0, z: -420 },
-          { autoAlpha: 1, z: 0, duration: 2 },
-          2.4,
-        )
-        .to(".editor", { rotateY: 8, rotateX: -3, duration: 3 }, 3)
-        .to(
-          scenes[1],
-          { autoAlpha: 0, z: 270, yPercent: -16, duration: 1.7 },
-          5.4,
-        )
-        .fromTo(
-          scenes[2],
-          { autoAlpha: 0, z: -380 },
-          { autoAlpha: 1, z: 0, duration: 1.6 },
-          6.7,
-        )
-        .fromTo(
-          ".layers",
-          { rotateZ: 25, rotateX: 75 },
-          { rotateZ: -20, rotateX: 54, duration: 3 },
-          7,
-        );
-      gsap.to(".bot", {
-        yPercent: -3,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        duration: 2.5,
-      });
-      return () => {
-        document.body.classList.remove("anim");
-        scenes.forEach((el) => (el.inert = false));
-      };
-    },
-  );
-  mm.add("(prefers-reduced-motion:no-preference)", () => {
-    for (const el of document.querySelectorAll(
-      ".team article,.heading,.facts,.questions,.cta",
-    )) {
-      gsap.from(el, {
-        y: 40,
-        rotationX: 8,
-        opacity: 0.3,
-        duration: 0.65,
-        scrollTrigger: { trigger: el, start: "top 95%", once: true },
-      });
-    }
+      },
+    );
   });
 }
